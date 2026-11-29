@@ -46,10 +46,22 @@ export default function Home() {
 
   return (
     <div>
-      <HeroSection canEdit={isAuthentificated} personalData={personalData} />
-      <SkillBox skills={temporarySkills} />
-      <Projects projects={projects} canEdit={isAuthentificated} />
-      <CVBar />
+      <section>
+        <h2>Hero Section </h2>
+        <HeroSection canEdit={isAuthentificated} personalData={personalData} />
+      </section>
+      <section>
+        <h2>Skills</h2>
+        <SkillBox skills={temporarySkills} />
+      </section>
+      <section>
+        <h2>Projects</h2>
+        <Projects projects={projects} canEdit={isAuthentificated} />
+      </section>
+      <section>
+        <h2>CV</h2>
+        <CVBar />
+      </section>
     </div>
   );
 }
