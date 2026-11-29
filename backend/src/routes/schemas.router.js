@@ -1,12 +1,19 @@
 //Library imports
 import express from "express";
 
-//Model import
-import Schemas from "../models/Schemas/Schemas.js";
+//controller imports
+import schemasController from "../controllers/schemas.controller.js";
 
-//generic imports
-import genericRouter from "./1_generic.router.js";
+const schemasRouter = () => {
+  const router = express.Router();
+  const controller = schemasController();
 
-const schemasRouter = genericRouter("schemas", Schemas);
+  // This syntax is dedicated to getAll items from the DB taking into the consideration the filters
+  if (controller.getAllItems) {
+    router.get("/", controller.getAllItems);
+  }
+
+  return router;
+};
 
 export default schemasRouter;

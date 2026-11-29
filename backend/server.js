@@ -23,7 +23,7 @@ import connectToProjectsDb from "./src/config/database.js";
 import connectToPersonalDataDb from "./src/config/database.js";
 
 //utils/services imports
-import generateSchemas from "./src/utils/schema-generator.js";
+import generateSchemas from "./src/services/schema-generator.js";
 
 // Creating Express.js app
 const app = express();
