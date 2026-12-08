@@ -7,9 +7,9 @@ const schemasController = () => {
       // this is a temporary solution
       // I will write the rest in the frontend to complete all the open parts
       const filter = {
-        // parentFolder: {
-        //   $in: ["Archives", "Projects"]
-        // }
+        parentFolder: {
+          $in: ["Archives", "Projects"]
+        }
       };
 
       const schemas = await Schema.find(filter);

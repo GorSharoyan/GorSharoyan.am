@@ -43,3 +43,16 @@ export const connectToPersonalDataDb = mongoose.createConnection(
   mongoDB_Personal_Data_URI
 );
 
+// ADD THE LISTENERS HERE
+
+connectToSchemasDb.on("connected", () => {
+  console.log("Schemas DB CONNECTED");
+});
+
+connectToSchemasDb.on("error", (error) => {
+  console.log("Schemas DB ERROR:", error);
+});
+
+connectToSchemasDb.on("disconnected", () => {
+  console.log("Schemas DB DISCONNECTED");
+});

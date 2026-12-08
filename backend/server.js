@@ -16,11 +16,13 @@ import projectsRouter from "./src/routes/projects.router.js";
 import personalDataRouter from "./src/routes/personalData.router.js";
 
 // DB imports
-import connectToDb from "./src/config/database.js";
-import connectToArchivesDb from "./src/config/database.js";
-import connectToAdminsDb from "./src/config/database.js";
-import connectToProjectsDb from "./src/config/database.js";
-import connectToPersonalDataDb from "./src/config/database.js";
+import connectToDb, {
+  connectToArchivesDb,
+  connectToAdminsDb,
+  connectToProjectsDb,
+  connectToPersonalDataDb,
+  connectToSchemasDb
+} from "./src/config/database.js";
 
 //utils/services imports
 import generateSchemas from "./src/services/schema-generator.js";
@@ -38,18 +40,20 @@ app.use(
 app.use(express.json());
 
 // Connect to DB
-connectToDb();
-connectToArchivesDb();
-connectToAdminsDb();
-connectToProjectsDb();
-connectToPersonalDataDb();
+await Promise.all([
+  connectToArchivesDb.asPromise(),
+  connectToAdminsDb.asPromise(),
+  connectToProjectsDb.asPromise(),
+  connectToPersonalDataDb.asPromise(),
+  connectToSchemasDb.asPromise()
+]);
 
 // Calling/using the Routes
 app.use("/Admin/admins", adminRouter);
 app.use("/Archives/books", booksRouter);
 app.use("/Archives/movies", moviesRouter);
 app.use("/Archives/musics", musicsRouter);
-app.use("/Schemas/schemas", schemasRouter);
+app.use("/Schemas/schemas", schemasRouter());
 app.use("/Projects/projects", projectsRouter);
 app.use("/PersonalData/personaldatas", personalDataRouter);
 
