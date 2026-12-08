@@ -43,12 +43,15 @@ export default function Archives() {
   const [triggerArrayReload, setTriggerArrayReload] = useState();
   //8) this hook is used to handle navigation to the add-item form that will be responsible for adding additional items to this or any other collection
   const navigate = useNavigate();
+  //9) This is a test hook used to test if we have an established conneciton with the backend
+  // const [parsedSchemas, setParsedSchemas] = useState([]);
 
   useEffect(() => {
     //1) This funcion is used to get all the names of all the collections in the Archives DB
     async function parseFetchedCollectionNames() {
       const parsedSchemas = await getData(SHCEMAS_API);
       const filteredCollectionNames = filterCollectionNames(parsedSchemas);
+
       const selectedCollectionsSchema = findParsedCollection(
         selectedCollectionName,
         parsedSchemas
@@ -65,16 +68,17 @@ export default function Archives() {
       setParsedArchivesArray(parsedCollections);
       setfilteredParsedArchivesArray(parsedCollections);
     }
-
     parseFetchedCollectionNames();
     parseFetchedCollections();
   }, [selectedCollectionName, triggerArrayReload]);
 
   //Debugging logs
+  // console.log("Rescived data is ", parsedSchemas);
   console.log("collection names:", parsedCollectionsNames);
   console.log("parsed archives array:", parsedArchivesArray);
   console.log("selected collection name:", selectedCollectionName);
   console.log("selected collections Schema:", selectedCollectionsSchema);
+  // console.log("parsed Schemas are", parsedSchemas);
 
   // console.log("search result is here:", filteredParsedArchivesArray);
 

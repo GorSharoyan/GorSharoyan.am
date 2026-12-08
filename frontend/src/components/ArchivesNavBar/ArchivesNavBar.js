@@ -13,6 +13,8 @@ export default function ArchivesNavBar({
     My: "My"
   };
 
+  console.log("ArchivesNavBar rescives", collectionNames);
+
   const prefix = prefixMap[condition] || "";
   let renderGroups = [];
 

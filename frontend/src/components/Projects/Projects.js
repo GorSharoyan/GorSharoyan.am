@@ -13,7 +13,7 @@ export default function Projects({ projects, canEdit }) {
         <CardArray
           collections={projects}
           canEdit={canEdit}
-          selectedCollectionName="projects"
+          selectedCollectionName={"projects"}
         />
       </div>
     </div>

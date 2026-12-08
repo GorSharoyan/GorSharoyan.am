@@ -31,7 +31,7 @@ async function fetchData(method, api, body) {
 
 // GET fetch function to get data from the DB trought Backend
 export function getData(api) {
-  console.log("get Data is here!! ");
+  console.log("get Data is here!! With this API :", api);
   return fetchData("GET", api);
 }
 
