@@ -14,6 +14,7 @@ import adminRouter from "./src/routes/0_admin.router.js";
 import schemasRouter from "./src/routes/schemas.router.js";
 import projectsRouter from "./src/routes/projects.router.js";
 import personalDataRouter from "./src/routes/personalData.router.js";
+import techTalksRouter from "./src/routes/tech.talks.router.js";
 
 // DB imports
 import connectToDb, {
@@ -21,7 +22,8 @@ import connectToDb, {
   connectToAdminsDb,
   connectToProjectsDb,
   connectToPersonalDataDb,
-  connectToSchemasDb
+  connectToSchemasDb,
+  connectToTechTalksDataDb
 } from "./src/config/database.js";
 
 //utils/services imports
@@ -45,7 +47,8 @@ await Promise.all([
   connectToAdminsDb.asPromise(),
   connectToProjectsDb.asPromise(),
   connectToPersonalDataDb.asPromise(),
-  connectToSchemasDb.asPromise()
+  connectToSchemasDb.asPromise(),
+  connectToTechTalksDataDb.asPromise()
 ]);
 
 // Calling/using the Routes
@@ -56,6 +59,7 @@ app.use("/Archives/musics", musicsRouter);
 app.use("/Schemas/schemas", schemasRouter());
 app.use("/Projects/projects", projectsRouter);
 app.use("/PersonalData/personaldatas", personalDataRouter);
+app.use("/TechTalks/techtalks", techTalksRouter);
 
 // I used this test to check how many requests i rescive from the frontend .
 //This helps to rest assure if there are no multiple requests from the frontend .

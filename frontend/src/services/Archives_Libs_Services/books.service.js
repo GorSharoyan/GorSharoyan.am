@@ -1,8 +1,8 @@
 //Services imports
-import { postData } from "./fetch.service";
+import { postData } from "../fetch.service";
 
 //config imports
-import { BOOKS_API } from "../config/api";
+import { BOOKS_API } from "./../../config/api";
 
 export default async function postBooks(booksBody) {
   console.log("postBooks booksBody", booksBody);

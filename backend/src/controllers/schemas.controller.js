@@ -8,7 +8,7 @@ const schemasController = () => {
       // I will write the rest in the frontend to complete all the open parts
       const filter = {
         parentFolder: {
-          $in: ["Archives", "Projects"]
+          $in: ["Archives", "Projects", "PersonalData"]
         }
       };
 

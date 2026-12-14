@@ -7,7 +7,7 @@ import { useOutletContext } from "react-router-dom";
 import GenericForm from "../GenericForm/GenericForm.js";
 
 //services imports
-import postMusics from "./../../../services/musics.service.js";
+import postMusics from "./../../../services/Archives_Libs_Services/musics.service.js";
 
 //utils imports
 import findParsedCollection from "../../../utils/DBCollectionsUtils.js";
